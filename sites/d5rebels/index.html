@@ -54,7 +54,14 @@ h2{font-size:clamp(26px,4.5vw,36px);letter-spacing:-.01em;color:var(--navy);line
 .card:nth-child(3n+2)::before{background:var(--red)}
 .card:nth-child(3n+3)::before{background:var(--sky)}
 .card h3{font-size:21px;color:var(--navy);display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.fee{font-size:15px;font-weight:800;color:var(--red);white-space:nowrap}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:.02em;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.status.open{background:#dcfce7;color:#166534}
+.status.soon{background:#dbeafe;color:#1e40af}
+.status.closed{background:#f1f5f9;color:#475569}
+.status.ext{background:var(--sky-2);color:var(--navy)}
+.status-note{font-size:14px;color:var(--muted);margin-top:-6px}
+.card li.fee-li{font-weight:700}
 .card ul{list-style:none;display:grid;gap:6px;font-size:15px;color:#1e293b}
 .card li{padding-left:22px;position:relative}
 .card li::before{content:"";position:absolute;left:4px;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--sky);transform:rotate(45deg)}
@@ -115,7 +122,7 @@ footer .row{display:grid;gap:14px}
       <a href="#conduct">Code of conduct</a>
       <a href="#visit">Contact</a>
     </nav>
-    <a class="btn sm" href="#sports">Register</a>
+    <a class="btn sm" href="#sports">Signups</a>
   </div>
 </header>
 
@@ -134,7 +141,7 @@ footer .row{display:grid;gap:14px}
       <h1>D5 Rebels <span>Youth Sports</span></h1>
       <p class="lead">Home of the District 5 Sports and Activities Council. Cheer FOR the kids and keep it positive.</p>
       <div class="cta">
-        <a class="btn" href="#sports">Register a player</a>
+        <a class="btn" href="#sports">See sports &amp; signups</a>
         <a class="btn ghost" href="http://www.facebook.com/D5Rebels">Follow on Facebook</a>
       </div>
       <div class="facts"><span>12 sports</span><span>K5 through Pony League</span><span>Run by volunteers</span></div>
@@ -145,96 +152,110 @@ footer .row{display:grid;gap:14px}
 <section id="sports">
   <div class="wrap">
     <h2>Sports &amp; registration</h2>
-    <p class="sub">Pick a sport for grades, fees, where they play and who to contact. All D5 sports register through TeamSnap.</p>
+    <p class="sub">Pick a sport for grades, fees, where they play and who to contact. All D5 sports register through TeamSnap. Registration status checked Nov 30, 2026.</p>
     <nav class="chips" aria-label="Jump to a sport">
       <a href="#football">Football</a><a href="#cheer">Cheer</a><a href="#baseball">Baseball</a><a href="#softball">Softball</a><a href="#basketball">Basketball</a><a href="#volleyball">Volleyball</a><a href="#wrestling">Wrestling</a><a href="#track">Track &amp; XC</a><a href="#boys-lax">Boys Lacrosse</a><a href="#girls-lax">Girls Lacrosse</a><a href="#golf">Golf</a><a href="#soccer">Soccer</a>
     </nav>
 
     <div class="grid sports">
       <article class="card" id="football">
-        <h3>Football <span class="fee">$150</span></h3>
+        <h3>Football <span class="status closed">Closed</span></h3>
+        <p class="status-note">Fall 2026 registration closed Aug 6, 2026.</p>
         <ul>
+          <li class="fee-li">Fee: $150 per player</li>
           <li>1st &amp; 2nd grade: flag football</li>
           <li>3rd&ndash;6th grade: tackle football</li>
           <li>Games on Saturdays at Beech Springs Middle School and Byrnes Freshman Academy</li>
           <li>Fee includes the official game uniform</li>
         </ul>
         <p class="contact">Director: April James &middot; <a href="mailto:districtfivefootball@gmail.com">districtfivefootball@gmail.com</a></p>
-        <div class="actions"><a class="btn sm" href="https://go.teamsnap.com/forms/524235">Register</a></div>
+        <div class="actions"><a class="btn sm" href="mailto:D5Rebels+subscribe@googlegroups.com">Get signup news</a></div>
       </article>
 
       <article class="card" id="cheer">
-        <h3>Cheerleading</h3>
+        <h3>Cheerleading <span class="status closed">Closed</span></h3>
+        <p class="status-note">2026 cheer registration closed Aug 11, 2026.</p>
         <ul>
           <li>Part of the D5 football and cheer program</li>
           <li>A fun, safe and competitive program for young athletes</li>
         </ul>
         <p class="contact">Questions and volunteer coaching: <a href="mailto:districtfivefootball@gmail.com">districtfivefootball@gmail.com</a></p>
-        <div class="actions"><a class="btn sm" href="https://go.teamsnap.com/forms/525109">Register</a></div>
+        <div class="actions"><a class="btn sm" href="mailto:D5Rebels+subscribe@googlegroups.com">Get signup news</a></div>
       </article>
 
       <article class="card" id="baseball">
-        <h3>Baseball <span class="fee">$120</span></h3>
+        <h3>Baseball <span class="status soon">Opens in January</span></h3>
+        <p class="status-note">Spring signups are held every January. Fall 2026 registration closed Oct 9.</p>
         <ul>
+          <li class="fee-li">Fee: $120 per player</li>
           <li>6U through Pony League, all experience levels</li>
           <li>Games and practices at Tyger River Park, Monday, Tuesday or Thursday evenings</li>
           <li>Braves Country League rules</li>
-          <li>Fee includes jersey and hat &middot; spring signups every January</li>
+          <li>Fee includes jersey and hat</li>
         </ul>
         <p class="contact"><a href="mailto:districtfivebaseball@gmail.com">districtfivebaseball@gmail.com</a></p>
-        <div class="actions"><a class="btn sm" href="https://go.teamsnap.com/forms/526249">Fall registration</a></div>
+        <div class="actions"><a class="btn sm" href="mailto:D5Rebels+subscribe@googlegroups.com">Get signup news</a></div>
       </article>
 
       <article class="card" id="softball">
-        <h3>Softball <span class="fee">$120</span></h3>
+        <h3>Softball <span class="status soon">Opens in January</span></h3>
+        <p class="status-note">Spring signups are held every January. Fall 2026 registration closed Aug 19.</p>
         <ul>
+          <li class="fee-li">Fee: $120 per player</li>
           <li>8U through 12U, all experience levels</li>
           <li>Practices at Tyger River Park; games there and at fields across Spartanburg County</li>
           <li>Diamond Youth Softball rules</li>
-          <li>Fee includes jersey, belt and socks &middot; spring signups every January</li>
+          <li>Fee includes jersey, belt and socks</li>
         </ul>
         <p class="contact"><a href="mailto:stylistalicia@yahoo.com">stylistalicia@yahoo.com</a></p>
         <div class="actions">
-          <a class="btn sm" href="https://go.teamsnap.com/forms/526250">Fall registration</a>
+          <a class="btn sm" href="mailto:D5Rebels+subscribe@googlegroups.com">Get signup news</a>
           <a class="link-btn" href="https://docs.google.com/document/d/1mfamL5uHhMbeKEjZlLI-Hadt0UUKoGAAL-N7L2wKGPE/edit">Info</a>
           <a class="link-btn" href="https://docs.google.com/document/d/1mJeCl7oUc9iBN1CFKPxqsgNlUuM-8ZuMlxO2I-gyaTM/edit">Rules</a>
         </div>
       </article>
 
       <article class="card" id="basketball">
-        <h3>Basketball <span class="fee">$140</span></h3>
+        <h3>Basketball <span class="status closed">Closed</span></h3>
+        <p class="status-note">2026&ndash;27 registration closed Nov 10, 2026.</p>
         <ul>
+          <li class="fee-li">Fee: $140 per player</li>
           <li>Boys and girls, grades 3rd&ndash;6th</li>
           <li>2026&ndash;27 season</li>
         </ul>
         <p class="contact"><a href="mailto:stylistalicia@yahoo.com">stylistalicia@yahoo.com</a></p>
-        <div class="actions"><a class="btn sm" href="https://go.teamsnap.com/forms/532951">Register</a></div>
+        <div class="actions"><a class="btn sm" href="mailto:D5Rebels+subscribe@googlegroups.com">Get signup news</a></div>
       </article>
 
       <article class="card" id="volleyball">
-        <h3>Volleyball <span class="fee">$125</span></h3>
+        <h3>Volleyball <span class="status closed">Closed</span></h3>
+        <p class="status-note">Winter 2026 registration closed Oct 30, 2026.</p>
         <ul>
+          <li class="fee-li">Fee: $125 per player</li>
           <li>Winter volleyball for boys and girls, grades 3rd&ndash;6th</li>
           <li>Practices Saturdays 8&ndash;10 am and Mondays 7&ndash;8:30 pm in the Byrnes Main Gym</li>
           <li>End of season tournament at Stars Volleyball</li>
         </ul>
         <p class="contact">Director: Raelyn Chambliss &middot; <a href="mailto:Raelyn.Chambliss@spart5.net">Raelyn.Chambliss@spart5.net</a></p>
-        <div class="actions"><a class="btn sm" href="https://go.teamsnap.com/forms/531371">Register</a></div>
+        <div class="actions"><a class="btn sm" href="mailto:D5Rebels+subscribe@googlegroups.com">Get signup news</a></div>
       </article>
 
       <article class="card" id="wrestling">
-        <h3>Wrestling <span class="fee">$75</span></h3>
+        <h3>Wrestling <span class="status closed">Closed</span></h3>
+        <p class="status-note">Fall 2026 registration closed Nov 10, 2026.</p>
         <ul>
+          <li class="fee-li">Fee: $75 per player</li>
           <li>Boys and girls, 1st&ndash;6th grade</li>
           <li>Practices Tuesday, Thursday and Friday, 6&ndash;7:30 pm in the Byrnes Wrestling Room (inside Schofield Gymnasium)</li>
           <li>Fee covers a singlet, shirt and shorts; wrestling shoes required</li>
         </ul>
         <p class="contact">Kane Pruitt &middot; <a href="mailto:kane.pruitt@spart5.net">kane.pruitt@spart5.net</a><br>Landon Anderson &middot; <a href="mailto:landon.anderson@spart5.net">landon.anderson@spart5.net</a></p>
-        <div class="actions"><a class="btn sm" href="https://go.teamsnap.com/forms/532128">Register</a></div>
+        <div class="actions"><a class="btn sm" href="mailto:D5Rebels+subscribe@googlegroups.com">Get signup news</a></div>
       </article>
 
       <article class="card" id="track">
-        <h3>Track &amp; Cross Country <span class="fee">$90</span></h3>
+        <h3>Track &amp; Cross Country <span class="status soon">Opens in January</span></h3>
+        <p class="status-note">Track signups are held every January. Cross country signups are late July / early August.</p>
         <ul>
           <li>K5&ndash;6th grade</li>
           <li>$90, or $55 if you have a uniform that still fits</li>
@@ -246,40 +267,44 @@ footer .row{display:grid;gap:14px}
       </article>
 
       <article class="card" id="boys-lax">
-        <h3>Boys Lacrosse</h3>
+        <h3>Boys Lacrosse <span class="status closed">Closed</span></h3>
+        <p class="status-note">2026 spring registration closed Mar 22, 2026.</p>
         <ul>
           <li>Spring season</li>
           <li>Players bring their own helmet, shoulder pads, arm pads, gloves, cup, stick, mouth guard and cleats</li>
         </ul>
         <p class="contact">Director: Brad Kinard &middot; <a href="tel:+18648714099">864-871-4099</a> &middot; <a href="mailto:d5reclax@gmail.com">d5reclax@gmail.com</a></p>
-        <div class="actions"><a class="btn sm" href="https://go.teamsnap.com/forms/511745">Register</a></div>
+        <div class="actions"><a class="btn sm" href="mailto:D5Rebels+subscribe@googlegroups.com">Get signup news</a></div>
       </article>
 
       <article class="card" id="girls-lax">
-        <h3>Girls Lacrosse</h3>
+        <h3>Girls Lacrosse <span class="status closed">Closed</span></h3>
+        <p class="status-note">2026 spring registration closed Mar 17, 2026.</p>
         <ul>
           <li>Spring season</li>
           <li>Players bring a girls lacrosse stick, goggles, mouth guard and cleats</li>
         </ul>
         <p class="contact">Heather Bendyk &middot; <a href="tel:+18648098692">864-809-8692</a> &middot; <a href="mailto:hbendyk@hotmail.com">hbendyk@hotmail.com</a></p>
-        <div class="actions"><a class="btn sm" href="https://go.teamsnap.com/forms/511744">Register</a></div>
+        <div class="actions"><a class="btn sm" href="mailto:D5Rebels+subscribe@googlegroups.com">Get signup news</a></div>
       </article>
 
       <article class="card" id="golf">
-        <h3>Golf</h3>
+        <h3>Golf <span class="status closed">Closed</span></h3>
+        <p class="status-note">2026 golf camp registration closed June 23, 2026.</p>
         <ul>
           <li>D5 Youth Golf Camp at River Falls, grades 1st&ndash;6th</li>
           <li>Summer golf clinics on Thursdays</li>
         </ul>
         <p class="contact">Director: Carson Brice &middot; <a href="tel:+18645411048">864-541-1048</a></p>
         <div class="actions">
-          <a class="btn sm" href="https://go.teamsnap.com/forms/523408">Golf camp</a>
+          <a class="btn sm" href="mailto:D5Rebels+subscribe@googlegroups.com">Get signup news</a>
           <a class="link-btn" href="https://photos.app.goo.gl/PJ3IUMK74ersjJxS2">Photo gallery</a>
         </div>
       </article>
 
       <article class="card" id="soccer">
-        <h3>Soccer</h3>
+        <h3>Soccer <span class="status ext">Via Carolina FC</span></h3>
+        <p class="status-note">Registration is handled by Carolina FC.</p>
         <ul>
           <li>Soccer is provided by Carolina FC</li>
         </ul>
