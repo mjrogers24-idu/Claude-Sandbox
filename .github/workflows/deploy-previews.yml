@@ -19,13 +19,23 @@ jobs:
           SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |
           if [ -z "$SA" ]; then echo "FIREBASE_SERVICE_ACCOUNT secret is not set yet; skipping deploy."; echo "ok=false" >> "$GITHUB_OUTPUT"; else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
-      - name: List Hosting sites in the project
+      - name: Create any preview sites that don't exist yet
         if: steps.key.outputs.ok == 'true'
         env:
           SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |
           printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
-          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json" npx -y firebase-tools@15 hosting:sites:list --project "$(jq -r .projects.default .firebaserc)" || true
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          PROJECT="$(jq -r .projects.default .firebaserc)"
+          for SITE in $(jq -r --arg p "$PROJECT" '.targets[$p].hosting[][]' .firebaserc); do
+            if npx -y firebase-tools@15 hosting:sites:get "$SITE" --project "$PROJECT" >/dev/null 2>&1; then
+              echo "Site $SITE already exists"
+            else
+              echo "Creating site $SITE"
+              npx -y firebase-tools@15 hosting:sites:create "$SITE" --project "$PROJECT" --non-interactive
+            fi
+          done
+          npx -y firebase-tools@15 hosting:sites:list --project "$PROJECT"
           rm -f "$RUNNER_TEMP/sa.json"
       - name: Deploy to Firebase Hosting
         if: steps.key.outputs.ok == 'true'
