@@ -5,7 +5,7 @@
   "targets": {
     "d5rebels-preview-516421": {
       "hosting": {
-        "d5rebels": ["d5rebels-preview"]
+        "d5rebels": ["d5rebels-preview-516421"]
       }
     }
   }
