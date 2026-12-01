@@ -1,9 +1,9 @@
 {
   "projects": {
-    "default": "YOUR_FIREBASE_PROJECT_ID"
+    "default": "d5rebels-preview-516421"
   },
   "targets": {
-    "YOUR_FIREBASE_PROJECT_ID": {
+    "d5rebels-preview-516421": {
       "hosting": {
         "d5rebels": ["d5rebels-preview"]
       }
