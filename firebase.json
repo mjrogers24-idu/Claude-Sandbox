@@ -1,0 +1,13 @@
+{
+  "hosting": [
+    {
+      "target": "d5rebels",
+      "public": "sites/d5rebels",
+      "ignore": ["firebase.json", "**/.*"],
+      "cleanUrls": true,
+      "headers": [
+        { "source": "**", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] }
+      ]
+    }
+  ]
+}

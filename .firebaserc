@@ -1,0 +1,12 @@
+{
+  "projects": {
+    "default": "YOUR_FIREBASE_PROJECT_ID"
+  },
+  "targets": {
+    "YOUR_FIREBASE_PROJECT_ID": {
+      "hosting": {
+        "d5rebels": ["d5rebels-preview"]
+      }
+    }
+  }
+}

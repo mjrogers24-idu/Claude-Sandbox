@@ -1,0 +1,28 @@
+# Deploys every preview site in sites/ to Firebase Hosting (one Firebase site per business).
+# Needs the repository secret FIREBASE_SERVICE_ACCOUNT (a service account JSON key).
+name: Deploy previews
+
+on:
+  push:
+    branches: [main, claude/website-preview-outreach-d1w770]
+    paths: ["sites/**", "firebase.json", ".firebaserc", ".github/workflows/deploy-previews.yml"]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check deploy key is set
+        id: key
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$SA" ]; then echo "FIREBASE_SERVICE_ACCOUNT secret is not set yet; skipping deploy."; echo "ok=false" >> "$GITHUB_OUTPUT"; else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Deploy to Firebase Hosting
+        if: steps.key.outputs.ok == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: live
