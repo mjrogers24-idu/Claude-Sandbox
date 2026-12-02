@@ -1,4 +1,4 @@
-# D5 Rebels outreach note (draft, awaiting approval)
+# D5 Rebels outreach note (sent 2026-12-02 by Michelle via Facebook; final closing chosen by Michelle)
 
 Channel: Facebook message to facebook.com/D5Rebels (no contact form on d5rebels.com, send by hand)
 Preview: https://d5rebels-preview-516421.web.app
