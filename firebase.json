@@ -3,10 +3,41 @@
     {
       "target": "d5rebels",
       "public": "sites/d5rebels",
-      "ignore": ["firebase.json", "**/.*"],
+      "ignore": [
+        "firebase.json",
+        "**/.*"
+      ],
       "cleanUrls": true,
       "headers": [
-        { "source": "**", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] }
+        {
+          "source": "**",
+          "headers": [
+            {
+              "key": "X-Robots-Tag",
+              "value": "noindex, nofollow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": "topgun",
+      "public": "sites/topgun-sports",
+      "ignore": [
+        "firebase.json",
+        "**/.*"
+      ],
+      "cleanUrls": true,
+      "headers": [
+        {
+          "source": "**",
+          "headers": [
+            {
+              "key": "X-Robots-Tag",
+              "value": "noindex, nofollow"
+            }
+          ]
+        }
       ]
     }
   ]

@@ -5,7 +5,12 @@
   "targets": {
     "d5rebels-preview-516421": {
       "hosting": {
-        "d5rebels": ["d5rebels-preview-516421"]
+        "d5rebels": [
+          "d5rebels-preview-516421"
+        ],
+        "topgun": [
+          "topgun-sports-preview"
+        ]
       }
     }
   }
