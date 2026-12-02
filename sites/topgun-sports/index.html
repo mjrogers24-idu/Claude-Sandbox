@@ -64,6 +64,36 @@ h2{font-size:clamp(26px,4.6vw,38px);line-height:1.12;color:var(--navy);letter-sp
 .more{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
 .note{font-size:13.5px;color:var(--muted)}
 [hidden]{display:none!important}
+.search-all{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--navy);color:#fff;text-decoration:none;border-radius:var(--r);padding:18px 20px;margin:4px 0 6px}
+.search-all b{display:block;font-size:19px}
+.search-all small{display:block;color:#c9d8ee;font-size:14px;margin-top:3px}
+.search-all .arrow{font-size:28px;background:var(--red);border-radius:50%;width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center}
+.search-all:hover .arrow{background:var(--red-2)}
+.sub-h{font-size:18px;color:var(--navy);margin:28px 0 12px}
+.chiplinks{display:flex;flex-wrap:wrap;gap:8px}
+.chiplinks a{text-decoration:none;font-weight:700;font-size:14.5px;color:var(--navy);background:var(--sky);border:1px solid var(--line);border-radius:999px;padding:9px 14px}
+.chiplinks a:hover{background:var(--navy);color:#fff}
+.find{display:block;margin-bottom:12px}
+.find span{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:5px}
+.find input{width:100%;max-width:420px;font:inherit;padding:11px 14px;border:2px solid var(--line);border-radius:12px}
+.find input:focus{outline:none;border-color:var(--navy)}
+.dirs{display:grid;gap:10px}
+.dir{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-left:5px solid var(--red);border-radius:12px;padding:14px 16px}
+.dir:nth-child(2n){border-left-color:var(--navy)}
+.dir b{font-size:16.5px;color:var(--navy)}
+.dir .reg{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--red)}
+.dir .towns{font-size:14px;color:var(--muted)}
+.dir .go{font-size:14px;font-weight:800;color:var(--navy);margin-top:4px}
+.dir:hover{border-color:var(--navy)}
+.info{display:grid;gap:8px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px}
+summary{cursor:pointer;font-weight:800;color:var(--navy);padding:13px 16px;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:20px;line-height:1}
+details[open] summary::after{content:"\2013"}
+details ul{list-style:none;padding:0 16px 14px;display:grid;gap:7px}
+details a{font-weight:600}
+
 /* cards */
 .grid{display:grid;gap:14px;margin-top:22px}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
@@ -108,6 +138,8 @@ footer .row{display:grid;gap:12px}
   .about{grid-template-columns:1.1fr 1fr;align-items:start}
   footer .row{grid-template-columns:2fr 1fr}
   .t{grid-template-columns:70px 1fr auto;align-items:center}
+  .dirs{grid-template-columns:repeat(2,1fr)}
+  .info{grid-template-columns:repeat(2,1fr);align-items:start}
 }
 @media(min-width:1000px){
   .hero svg.bg-diamond{display:block}
@@ -115,6 +147,7 @@ footer .row{display:grid;gap:12px}
   .hero .wrap{grid-template-columns:1.35fr 1fr;align-items:center;padding:70px 18px 120px}
   .hero .badge{order:2;justify-self:end;width:340px;height:286px}
   .grid.three{grid-template-columns:repeat(3,1fr)}
+  .dirs{grid-template-columns:repeat(3,1fr)}
 }
 </style>
 </head>
@@ -123,13 +156,13 @@ footer .row{display:grid;gap:12px}
   <div class="wrap">
     <a class="brand" href="#top"><span class="logo" role="img" aria-label="Top Gun Sports USA logo"></span>Top Gun Sports</a>
     <nav aria-label="Main">
-      <a href="#tournaments">Tournaments</a>
+      <a href="#tournaments">Find a tournament</a>
       <a href="#events">Special events</a>
       <a href="#teams">For teams</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="btn sm" href="https://playtopgunsports.com/Register.aspx">Enter a team</a>
+    <a class="btn sm" href="https://topgunstats.com/tournaments">Enter a team</a>
   </div>
 </header>
 
@@ -151,8 +184,8 @@ footer .row{display:grid;gap:12px}
       <h1>Top Gun <span>Sports USA</span></h1>
       <p class="lead">2027 baseball and softball tournaments are now posted. Sanction your team for 2027 and enter them now!</p>
       <div class="cta">
-        <a class="btn" href="https://playtopgunsports.com/Register.aspx">Sanction &amp; enter your team</a>
-        <a class="btn ghost" href="#tournaments">See upcoming tournaments</a>
+        <a class="btn" href="https://topgunstats.com/tournaments">Find &amp; enter a tournament</a>
+        <a class="btn ghost" href="https://playtopgunsports.com/Register.aspx">Sanction your team</a>
       </div>
       <div class="stats">
         <div class="stat"><b>600+</b><span>tournaments a year</span></div>
@@ -165,14 +198,15 @@ footer .row{display:grid;gap:12px}
 
 <section id="tournaments">
   <div class="wrap">
-    <h2>Upcoming tournaments</h2>
-    <p class="sub">Tournaments through December 15, 2026. The full schedule, including 2027, is on the baseball and softball tournament pages.</p>
+    <h2>Find a tournament</h2>
+    <p class="sub">Search every Top Gun event, or jump straight to a series, a venue or the director who runs tournaments in your area.</p>
     <div class="tabs" role="tablist">
-      <button role="tab" aria-selected="true" aria-controls="softball" id="tab-sb">Softball</button>
-      <button role="tab" aria-selected="false" aria-controls="baseball" id="tab-bb">Baseball</button>
+      <button role="tab" aria-selected="true" aria-controls="softball" id="tab-so">Softball</button>
+      <button role="tab" aria-selected="false" aria-controls="baseball" id="tab-ba">Baseball</button>
     </div>
-
-    <div id="softball" role="tabpanel" aria-labelledby="tab-sb">
+    <div id="softball" role="tabpanel" aria-labelledby="tab-so">
+      <a class="search-all" href="https://topgunstats.com/tournaments?sport=2"><span><b>Search all softball tournaments</b><small>Dates, fees by age group, teams registered and Info &amp; Entry for every event</small></span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <h3 class="sub-h">Coming up</h3>
       <div class="list">
         <div class="t"><div class="date"><small>DEC</small><b>5</b></div><div><h3>Holiday Toy Drive — Battle for the Boggs — Mixed Rings Championships</h3><p>Concord-Charlotte-Huntersville, NC &middot; Director: Robin Phillips</p></div></div>
         <div class="t"><div class="date"><small>DEC</small><b>5</b></div><div><h3>Holiday Toy Drive — Mixed Rings Championships</h3><p>Sumter, SC &middot; Director: Renee Platt Hernandez</p></div></div>
@@ -185,25 +219,115 @@ footer .row{display:grid;gap:12px}
         <div class="t"><div class="date"><small>DEC</small><b>12</b></div><div><h3>Holiday Toy Drive — Mixed Rings Championships</h3><p>North Augusta, SC &middot; Director: Renee Platt Hernandez</p></div></div>
         <div class="t"><div class="date"><small>DEC</small><b>12</b></div><div><h3>Holiday Toy Drive — Mixed Rings Championships</h3><p>Greenwood, SC &middot; Director: Renee Platt Hernandez</p></div></div>
       </div>
-      <div class="more">
-        <a class="btn sm" href="https://playtopgunsports.com/SoftballMain.aspx">All softball tournaments</a>
-        <a class="btn sm line" href="https://topgunstats.com/whosplaying?sportID=2">Who's playing</a>
+      <h3 class="sub-h">By series</h3>
+      <div class="chiplinks">
+        <a href="https://topgunstats.com/tournaments?sport=2&amp;TrnType=19074553">World Series &amp; Nationals</a>
+        <a href="https://topgunstats.com/tournaments?sport=2&amp;TrnType=671156">Summer Nationals</a>
+        <a href="https://topgunstats.com/tournaments?sport=2&amp;BlockSpecific=ShowInTrnOfChampsBlock">Tournament of Champions</a>
+        <a href="https://topgunstats.com/tournaments?sport=2&amp;TrnType=18234350">Super NIT</a>
+        <a href="https://topgunstats.com/tournaments?sport=2&amp;TrnType=17754234">Southeastern World Series</a>
+        <a href="https://topgunstats.com/tournaments?sport=2&amp;TrnType=17874263">Southern World Series</a>
+        <a href="https://topgunstats.com/tournaments?sport=2&amp;blocks=ShowInGhostAdvancedBlock">Easton Ghost Advanced</a>
+        <a href="https://topgunstats.com/tournaments?sport=2&amp;BlockSpecific=ShowInMarucciBlock">Marucci Battle for the Bats</a>
+        <a href="https://topgunstats.com/tournaments?sport=2&amp;TrnType=683159">MoneyBall</a>
+        <a href="https://topgunstats.com/tournaments?sport=2&amp;TrnType=13793277">Zone Qualifiers</a>
+        <a href="https://topgunstats.com/tournaments?sport=2&amp;TrnType=19914756">Friday Night Lights</a>
+      </div>
+      <h3 class="sub-h">By venue</h3>
+      <div class="chiplinks">
+        <a href="https://topgunstats.com/tournaments?sport=2&amp;BlockSpecific=ShowInMyrtleBeachBlock">Myrtle Beach area</a>
+        <a href="https://topgunstats.com/tournaments?sport=2&amp;Location=32877888">Shipyard Park, Charleston</a>
+        <a href="https://topgunstats.com/tournaments?sport=2&amp;Location=39599512">Bob Lewis Park, Asheville</a>
+        <a href="https://topgunstats.com/tournaments?sport=2&amp;Location=57111374">Catawba Park, Tega Cay</a>
+      </div>
+      <h3 class="sub-h">By region</h3>
+      <label class="find"><span>Find your area</span><input type="search" placeholder="Town or state, e.g. Spartanburg or VA" data-filter="softball-dirs" autocomplete="off"></label>
+      <div class="dirs" id="softball-dirs">
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=2&amp;TrnDirector=18315114426096"><b>Renee Platt Hernandez</b><span class="reg">South Carolina &amp; Georgia</span><span class="towns">Aiken, Anderson, Barnwell, Bluffton, Columbia, Chapin, Duncan, Easley, Elgin, Greenville, Greenwood, Newberry, Ninety-Six, Orangeburg, Saluda, Spartanburg &amp; Sumter, SC; Rincon, GA</span><span class="go">See tournaments &rarr;</span></a>
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=2&amp;TrnDirector=1|296703"><b>Robin Phillips</b><span class="reg">Metrolina, NC</span><span class="towns">Charlotte, Concord, Huntersville &amp; Indian Trail, NC</span><span class="go">See tournaments &rarr;</span></a>
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=2&amp;TrnDirector=67734831636919"><b>Josh Ashby</b><span class="reg">Triad, NC</span><span class="towns">Greensboro, Asheboro, Siler City, Summerfield, Salisbury, New Market &amp; Sanford, NC</span><span class="go">See tournaments &rarr;</span></a>
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=2&amp;TrnDirector=741167179109"><b>Shelly Brown</b><span class="reg">Western NC</span><span class="towns">Asheville, Hendersonville, Morganton, Shelby &amp; Cherokee, NC</span><span class="go">See tournaments &rarr;</span></a>
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=2&amp;TrnDirector=774023187050"><b>Don Mason</b><span class="reg">Western NC and Fort Mill, SC</span><span class="towns">Cherryville, Hickory &amp; Gastonia, NC; Fort Mill, SC</span><span class="go">See tournaments &rarr;</span></a>
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=2&amp;TrnDirector=38375879274113"><b>Jerry Riddle</b><span class="reg">Piedmont Triad, NC</span><span class="towns">Statesville, Mocksville, Winston Salem &amp; Clemmons, NC</span><span class="go">See tournaments &rarr;</span></a>
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=2&amp;TrnDirector=61707471491258"><b>Morgan Merrill</b><span class="reg">Coastal Carolinas</span><span class="towns">Wilmington, Ocean Isle, Fayetteville, Tabor City, Laurinburg &amp; Pembroke, NC; Loris, Florence &amp; Myrtle Beach, SC</span><span class="go">See tournaments &rarr;</span></a>
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=2&amp;TrnDirector=67815711638874"><b>Ernest Brannon</b><span class="reg">Down East, NC</span><span class="towns">Southeastern NC, Greene County and surrounding areas</span><span class="go">See tournaments &rarr;</span></a>
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=2&amp;TrnDirector=66482871606663"><b>Thomas Gillespie</b><span class="reg">Eastern NC &amp; Virginia</span><span class="towns">Triangle, Greenville, Rocky Mount &amp; Tarboro, NC; Petersburg, VA</span><span class="go">See tournaments &rarr;</span></a>
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=2&amp;TrnDirector=65550471584130"><b>Richard White</b><span class="reg">Virginia</span><span class="towns">Independence, VA</span><span class="go">See tournaments &rarr;</span></a>
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=2&amp;TrnDirector=41335079989253"><b>Steve Rowland</b><span class="reg">Virginia</span><span class="towns">Appomattox, VA</span><span class="go">See tournaments &rarr;</span></a>
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=2&amp;TrnDirector=71670831732039"><b>Kevin Daniel</b><span class="reg">Virginia</span><span class="towns">South Hill, VA</span><span class="go">See tournaments &rarr;</span></a>
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=2&amp;TrnDirector=43733151056878"><b>Aaron Wood</b><span class="reg">West Virginia</span><span class="towns">Dunbar, Hurricane &amp; Charleston, WV</span><span class="go">See tournaments &rarr;</span></a>
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=2&amp;directors=590574"><b>JP Stevens / Kendrick Epling</b><span class="reg">West Virginia</span><span class="towns">Beckley, Hurricane, Charleston, Morgantown, Lewisburg, Bridgeport &amp; Clarksburg, WV</span><span class="go">See tournaments &rarr;</span></a>
+      </div>
+      <p class="note nores" hidden>No director lists that town. Try the state, or <a href="https://topgunstats.com/tournaments?sport=2">search all tournaments</a>.</p>
+      <h3 class="sub-h">Softball rules &amp; info</h3>
+      <div class="info">
+        <details><summary>Rules</summary><ul><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=85">What division is my team?</a></li><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=79">2027 age determination</a></li><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=81">General rules</a></li><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=82">Exception rules</a></li><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=87">Coach pitch rules</a></li><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=78">Rain policy / tie breaker</a></li><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=80">Player pick-up</a></li><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=83">Drop-out policy</a></li><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=84">Division promotions</a></li><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=86">Shipyard Park rules</a></li></ul></details>
+        <details><summary>Big event info</summary><ul><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=108">2026 Summer World Series</a></li><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=112">2026 Winter World Series</a></li><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=370">2026 Summer Nationals</a></li><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=369">2026 Winter Nationals</a></li><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=379">2026 Tournament of Champions</a></li><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=309">Super NIT information</a></li><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=199">How to qualify</a></li></ul></details>
+        <details><summary>Hotels</summary><ul><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=88">North Carolina hotels</a></li><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=91">South Carolina hotels</a></li></ul></details>
+        <details><summary>Programs &amp; discounts</summary><ul><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=129">Summer loyalty program</a></li><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=130">Winter loyalty program</a></li><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=143">2026 Fall/Winter discounts</a></li><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=142">2026 Spring/Summer discount program</a></li><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=219">2026 Softball point program</a></li><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=210">Athletic Assistance Fund</a></li><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=209">Chelsea Parker's story</a></li></ul></details>
+        <details><summary>Stats &amp; history</summary><ul><li><a href="https://playtopgunsports.com/SoftballTeamStatistics.aspx">Team statistics</a></li><li><a href="https://playtopgunsports.com/SoftballHomeRuns.aspx">Home Run Club</a></li><li><a href="https://playtopgunsports.com/SoftballPitchingAccomplishments.aspx">Pitching accomplishments</a></li><li><a href="https://playtopgunsports.com/SoftballMVP.aspx">MVP accomplishments</a></li><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=349">Hall of Fame: staff inductees</a></li><li><a href="https://playtopgunsports.com/InfoSoftball.aspx?p1=340">Annual meeting</a></li></ul></details>
       </div>
     </div>
-
-    <div id="baseball" role="tabpanel" aria-labelledby="tab-bb" hidden>
+    <div id="baseball" role="tabpanel" aria-labelledby="tab-ba" hidden>
+      <a class="search-all" href="https://topgunstats.com/tournaments?sport=1"><span><b>Search all baseball tournaments</b><small>Dates, fees by age group, teams registered and Info &amp; Entry for every event</small></span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <h3 class="sub-h">Coming up</h3>
       <div class="list">
         <div class="t"><div class="date"><small>DEC</small><b>4</b></div><div><h3>Top 100 All-American Skills Prospect Combine (Individual Players)</h3><p>Florence, SC &middot; Director: Top Gun Director 2</p></div></div>
         <div class="t"><div class="date"><small>DEC</small><b>5</b></div><div><h3>2026 17U Top Gun-USA Sports Fall (TOC) Tournament of Champions</h3><p>Albany, GA &middot; Director: Wayne Brogdon</p></div></div>
         <div class="t"><div class="date"><small>DEC</small><b>5</b></div><div><h3>Top Gun-USA Sports Toy Drive with Jumbo Mixed Rings</h3><p>Wilmington, NC &middot; Director: Greg Lewis</p></div></div>
         <div class="t"><div class="date"><small>DEC</small><b>11</b></div><div><h3>Holiday Games in Myrtle Beach</h3><p>Myrtle Beach, SC &middot; Director: Top Gun Director 2</p></div></div>
       </div>
-      <div class="more">
-        <a class="btn sm" href="https://playtopgunsports.com/BaseballMain.aspx">All baseball tournaments</a>
-        <a class="btn sm line" href="https://topgunstats.com/whosplaying?sportID=1">Who's playing</a>
+      <h3 class="sub-h">By series</h3>
+      <div class="chiplinks">
+        <a href="https://topgunstats.com/tournaments?sport=1&amp;TrnType=20514901">World Series</a>
+        <a href="https://topgunstats.com/tournaments?sport=1&amp;TrnType=767179">Nationals (spring, fall &amp; winter)</a>
+        <a href="https://topgunstats.com/tournaments?sport=1&amp;TrnType=407928">Summer Nationals</a>
+        <a href="https://topgunstats.com/tournaments?sport=1&amp;BlockSpecific=ShowInTrnOfChampsBlock">Tournament of Champions</a>
+        <a href="https://topgunstats.com/tournaments?sport=1&amp;TrnType=167348">Super NIT</a>
+        <a href="https://topgunstats.com/tournaments?sport=1&amp;TrnType=20394872">Super (25) Regional</a>
+        <a href="https://topgunstats.com/tournaments?sport=1&amp;TrnType=18354379">Southeastern World Series</a>
+        <a href="https://topgunstats.com/tournaments?sport=1&amp;TrnType=17514176">Coastal World Series</a>
+        <a href="https://topgunstats.com/tournaments?sport=1&amp;BlockSpecific=ShowInMoneyBallBlock">MoneyBall</a>
+        <a href="https://topgunstats.com/tournaments?sport=1&amp;BlockSpecific=ShowInMarucciBlock">Marucci Battle for the Bats</a>
+        <a href="https://topgunstats.com/tournaments?sport=1&amp;types=29">Zone Qualifiers</a>
+        <a href="https://topgunstats.com/tournaments?sport=1&amp;TrnType=13673248">American Top 40</a>
+        <a href="https://topgunstats.com/tournaments?sport=1&amp;TrnType=18474408">Super Savers ($99 entry fees)</a>
+        <a href="https://topgunstats.com/tournaments?sport=1&amp;TrnType=851200">Friday Night Lights</a>
+      </div>
+      <h3 class="sub-h">By venue</h3>
+      <div class="chiplinks">
+        <a href="https://topgunstats.com/tournaments?sport=1&amp;BlockSpecific=ShowInMyrtleBeachBlock">Myrtle Beach area</a>
+        <a href="https://topgunstats.com/tournaments?sport=1&amp;Location=32877888">Shipyard Park, Charleston</a>
+        <a href="https://topgunstats.com/tournaments?sport=1&amp;Location=39599512">Bob Lewis Park, Asheville</a>
+        <a href="https://topgunstats.com/tournaments?sport=1&amp;Location=57111374">Catawba Park, Tega Cay</a>
+      </div>
+      <h3 class="sub-h">By region</h3>
+      <label class="find"><span>Find your area</span><input type="search" placeholder="Town or state, e.g. Spartanburg or VA" data-filter="baseball-dirs" autocomplete="off"></label>
+      <div class="dirs" id="baseball-dirs">
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=1&amp;TrnDirector=61724|261879"><b>Don Mason</b><span class="reg">Metrolina &amp; Western NC and the SC Upstate</span><span class="towns">Charlotte, Cornelius, Gastonia, Huntersville, Mooresville &amp; Morganton, NC; Fort Mill &amp; Rock Hill, SC</span><span class="go">See tournaments &rarr;</span></a>
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=1&amp;TrnDirector=995234"><b>Greg Lewis</b><span class="reg">Southeastern NC and SC Pee Dee</span><span class="towns">Fayetteville, Leland, Laurinburg, Pembroke, New Bern, Jacksonville &amp; Wilmington, NC; North &amp; South Myrtle Beach, Charleston, Florence &amp; Georgetown, SC</span><span class="go">See tournaments &rarr;</span></a>
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=1&amp;TrnDirector=78614751899850"><b>Tom Myers</b><span class="reg">South Carolina</span><span class="towns">Greenwood, SC and other SC locations to be announced</span><span class="go">See tournaments &rarr;</span></a>
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=1&amp;TrnDirector=1253930247"><b>Chris Furr</b><span class="reg">Central NC</span><span class="towns">Concord, Indian Trail, Midland, Mt. Pleasant, Oakboro, Salisbury and surrounding areas, NC</span><span class="go">See tournaments &rarr;</span></a>
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=1&amp;TrnDirector=38375879274113"><b>Jerry Riddle</b><span class="reg">Piedmont Triad, NC</span><span class="towns">Statesville, Mocksville, Winston Salem &amp; Clemmons, NC</span><span class="go">See tournaments &rarr;</span></a>
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=1&amp;TrnDirector=66482871606663"><b>Thomas Gillespie</b><span class="reg">Triangle, NC</span><span class="towns">Triangle and surrounding areas, NC</span><span class="go">See tournaments &rarr;</span></a>
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=1&amp;TrnDirector=65363391579609"><b>Thomas Gillespie</b><span class="reg">Virginia</span><span class="towns">Richmond, Petersburg, Smithfield &amp; Yorktown, VA</span><span class="go">See tournaments &rarr;</span></a>
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=1&amp;TrnDirector=84232912035623"><b>Ryan Coleman</b><span class="reg">Virginia</span><span class="towns">Appomattox and surrounding areas, VA</span><span class="go">See tournaments &rarr;</span></a>
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=1&amp;TrnDirector=43733031056876"><b>Aaron Wood</b><span class="reg">West Virginia</span><span class="towns">Dunbar, Hurricane &amp; Charleston, WV</span><span class="go">See tournaments &rarr;</span></a>
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=1&amp;Location=46191110"><b>JP Stevens / Kendrick Epling</b><span class="reg">West Virginia</span><span class="towns">Beckley, Hurricane, Charleston, Morgantown, Lewisburg, Bridgeport &amp; Clarksburg, WV</span><span class="go">See tournaments &rarr;</span></a>
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=1&amp;TrnDirector=84222352035367"><b>Jason Sewell</b><span class="reg">East Tennessee</span><span class="towns">I-75 corridor: Knoxville, Chattanooga, Athens &amp; Cleveland, TN</span><span class="go">See tournaments &rarr;</span></a>
+        <a class="dir" href="https://topgunstats.com/tournaments?sport=1&amp;TrnDirector=75743511830462"><b>Erich Lichtner</b><span class="reg">Pennsylvania &amp; New Jersey</span><span class="towns">Pennsylvania &amp; New Jersey</span><span class="go">See tournaments &rarr;</span></a>
+      </div>
+      <p class="note nores" hidden>No director lists that town. Try the state, or <a href="https://topgunstats.com/tournaments?sport=1">search all tournaments</a>.</p>
+      <h3 class="sub-h">Baseball rules &amp; info</h3>
+      <div class="info">
+        <details><summary>Rules</summary><ul><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=47">What division is my team?</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=45">Age determination</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=8">General rules</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=41">Exception rules</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=9">Tie breaker</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=7">Rain policy</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=42">8U coach machine / player pitch rules</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=46">Bat rules</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=44">Shipyard Park rules</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=43">Fundraiser tournaments</a></li></ul></details>
+        <details><summary>Big event info</summary><ul><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=19">2026 Summer World Series</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=18">2026 Winter World Series</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=279">2026 Winter Nationals</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=364">2026 Tournament of Champions</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=239">2026 Tournament information</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=229">Zone qualifier information</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=230">Summer qualifier dates</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=231">Winter qualifier dates</a></li></ul></details>
+        <details><summary>Hotels</summary><ul><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=12">North Carolina hotels</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=13">South Carolina hotels</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=14">Rocky Mount hotels</a></li></ul></details>
+        <details><summary>Programs &amp; discounts</summary><ul><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=149">Summer loyalty program</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=150">Winter loyalty program</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=151">Combined summer/winter loyalty</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=159">2026 Spring director discount programs</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=169">Free paid berth information</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=194">2026 Point award program</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=185">2026 Umpire training tournaments</a></li></ul></details>
+        <details><summary>Stats &amp; history</summary><ul><li><a href="https://playtopgunsports.com/BaseballTeamStatistics.aspx">Team statistics</a></li><li><a href="https://playtopgunsports.com/BaseballTeamPoints.aspx">Team points</a></li><li><a href="https://playtopgunsports.com/BaseballHomeRuns.aspx">Home Run Club</a></li><li><a href="https://playtopgunsports.com/BaseballPitchingAccomplishments.aspx">Pitching accomplishments</a></li><li><a href="https://playtopgunsports.com/BaseballMVP.aspx">MVP accomplishments</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=270">Major League talent</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=329">Hall of Fame: staff inductees</a></li><li><a href="https://playtopgunsports.com/InfoBaseball.aspx?p1=319">Annual meeting</a></li></ul></details>
       </div>
     </div>
-    <p class="note" style="margin-top:12px">Schedule as listed on December 2, 2026.</p>
+    <p class="note" style="margin-top:14px">"Coming up" lists events as posted on December 2, 2026. Search links open the live Top Gun tournament finder.</p>
   </div>
 </section>
 
@@ -271,6 +395,7 @@ footer .row{display:grid;gap:12px}
         <p>Register as a coach or team administrator, then sanction your team and enter tournaments.</p>
         <div class="actions">
           <a class="btn sm" href="https://playtopgunsports.com/Register.aspx">Register</a>
+          <a class="btn sm line" href="https://topgunstats.com/tournaments">Find a tournament</a>
           <a class="btn sm line" href="https://playtopgunsports.com/Home.aspx">Coach login</a>
         </div>
       </article>
@@ -393,6 +518,13 @@ footer .row{display:grid;gap:12px}
 document.querySelectorAll('[role=tab]').forEach(function(t){t.addEventListener('click',function(){
   document.querySelectorAll('[role=tab]').forEach(function(o){o.setAttribute('aria-selected',o===t);document.getElementById(o.getAttribute('aria-controls')).hidden=o!==t;});
 });});
+
+document.querySelectorAll('[data-filter]').forEach(function(inp){
+  var box=document.getElementById(inp.getAttribute('data-filter'));var none=box.nextElementSibling;
+  inp.addEventListener('input',function(){var q=inp.value.trim().toLowerCase();var n=0;
+    box.querySelectorAll('.dir').forEach(function(d){var re=new RegExp('\\b'+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');var ok=!q||re.test(d.textContent);d.hidden=!ok;if(ok)n++;});
+    none.hidden=n>0;});
+});
 </script>
 </body>
 </html>
